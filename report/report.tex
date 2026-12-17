@@ -1,9 +1,18 @@
 \documentclass[10pt,a4paper]{article}
 \usepackage[margin=2cm]{geometry}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern,microtype,amsmath,booktabs,graphicx,tabularx,xcolor,float,fancyhdr}
-\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!60!black]{hyperref}
-\definecolor{head}{RGB}{31,73,125}
+\usepackage{amsmath}
+\usepackage{fontspec}
+\setmainfont{Linux Libertine O}
+\setsansfont{Lato}[BoldFont={Lato Black}]
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\usepackage{microtype,amsmath,booktabs,graphicx,tabularx,xcolor,float,fancyhdr,titlesec}
+\linespread{1.05}
+\usepackage{xcolor}\definecolor{head}{RGB}{0,98,105}
+\usepackage[colorlinks=true,linkcolor=head,urlcolor=head]{hyperref}
+\definecolor{head}{RGB}{0,98,105}
+\titleformat{\section}{\sffamily\Large\bfseries\color{head}}{\thesection}{0.6em}{}[{\color{head}\titlerule[0.8pt]}]
+\titleformat{\subsection}{\sffamily\large\bfseries\color{head!80!black}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{14pt}{8pt}
 \pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
 \cfoot{\small\color{gray}Surriya \textperiodcentered{} MANIP lab report \textperiodcentered{} page \thepage}
 \setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
@@ -11,8 +20,8 @@
 
 \begin{document}
 \begin{center}
-{\LARGE\bfseries\color{head} Modelling of Manipulators}\\[4pt]
-{\Large\color{head} Lab Report}\\[6pt]
+{\sffamily\Huge\bfseries\color{head} Modelling of Manipulators}\\[6pt]
+{\sffamily\Large\color{head!70!black} Lab Report}\\[6pt]{\color{head}\rule{0.5\linewidth}{1pt}}\\[6pt]
 Exercises 1 to 6 on three robots: KUKA KR16, Turret RRP and Universal Robots UR-10\\[8pt]
 {\bfseries Surriya}\\
 M1 Control \& Robotics, \'Ecole Centrale de Nantes\\
