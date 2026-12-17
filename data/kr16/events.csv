@@ -1,0 +1,104 @@
+4.046,mode manual
+5.059,joints 0.500 -0.400 0.300 0.600 0.800 -0.500
+11.424,shot ex1_a
+11.429,joints -0.600 0.200 -0.500 -0.800 1.000 0.700
+17.585,shot ex1_b
+17.586,joints 0.500 -0.400 0.300 0.600 0.800 -0.500
+23.563,mode twist
+23.563,twist vx 0.06
+26.074,shot ex2_lin
+27.579,twist None 0.0
+28.587,twist vz 0.06
+31.080,shot ex2_lin2
+32.584,twist None 0.0
+33.588,twist wz 0.5
+36.112,shot ex2_ang
+37.615,twist None 0.0
+38.637,switch_time 6.0
+38.641,mode p2p_direct
+39.457,shot ex3_00
+40.295,shot ex3_01
+41.125,shot ex3_02
+41.972,shot ex3_03
+42.825,shot ex3_04
+43.651,shot ex3_05
+44.494,shot ex3_06
+45.333,shot ex3_07
+46.181,shot ex3_08
+47.034,shot ex3_09
+47.867,shot ex3_10
+48.708,shot ex3_11
+49.561,shot ex3_12
+50.409,shot ex3_13
+51.223,shot ex3_14
+52.046,shot ex3_15
+52.046,mode p2p_interp
+52.894,shot ex4_00
+53.748,shot ex4_01
+54.586,shot ex4_02
+55.412,shot ex4_03
+56.222,shot ex4_04
+57.065,shot ex4_05
+57.898,shot ex4_06
+58.735,shot ex4_07
+59.559,shot ex4_08
+60.410,shot ex4_09
+61.236,shot ex4_10
+62.064,shot ex4_11
+62.897,shot ex4_12
+63.718,shot ex4_13
+64.560,shot ex4_14
+65.397,shot ex4_15
+65.967,shot ex4_joints
+65.972,mode p2p_line
+66.816,shot ex5_00
+67.669,shot ex5_01
+68.505,shot ex5_02
+69.338,shot ex5_03
+70.182,shot ex5_04
+71.026,shot ex5_05
+71.864,shot ex5_06
+72.726,shot ex5_07
+73.593,shot ex5_08
+74.430,shot ex5_09
+75.278,shot ex5_10
+76.100,shot ex5_11
+76.959,shot ex5_12
+77.787,shot ex5_13
+78.623,shot ex5_14
+79.465,shot ex5_15
+79.465,lambda 2.0
+79.465,mode p2p_vel
+80.312,shot ex6_00
+81.153,shot ex6_01
+81.970,shot ex6_02
+82.817,shot ex6_03
+83.660,shot ex6_04
+84.499,shot ex6_05
+85.321,shot ex6_06
+86.147,shot ex6_07
+86.990,shot ex6_08
+87.852,shot ex6_09
+88.704,shot ex6_10
+89.524,shot ex6_11
+90.361,shot ex6_12
+91.198,shot ex6_13
+92.030,shot ex6_14
+92.879,shot ex6_15
+92.880,lambda 5.0
+93.712,shot ex6g5_00
+94.558,shot ex6g5_01
+95.454,shot ex6g5_02
+96.267,shot ex6g5_03
+97.136,shot ex6g5_04
+97.978,shot ex6g5_05
+98.793,shot ex6g5_06
+99.622,shot ex6g5_07
+100.457,shot ex6g5_08
+101.281,shot ex6g5_09
+102.160,shot ex6g5_10
+103.002,shot ex6g5_11
+103.867,shot ex6g5_12
+104.721,shot ex6g5_13
+104.722,mode manual
+105.725,done

@@ -1,0 +1,17 @@
+# MDH table for the Kuka KR16  --  frames per Figure 1
+notation: [alpha, a, theta, r]
+joint:
+    1: [0,     0,   -q1,       r1]
+    2: [-pi/2, a2,   q2,       0]
+    3: [0,     a3,   q3+pi/2,  0]
+    4: [pi/2,  a4,  -q4,       r4]
+    5: [pi/2,  0,   -q5,       0]
+    6: [-pi/2, 0,   -q6,       0]
+    e: [0,     0,    0,        r6]
+constants:
+    r1: 0.675
+    a2: 0.26
+    a3: 0.68
+    a4: 0.035
+    r4: 0.67
+    r6: 0.158
