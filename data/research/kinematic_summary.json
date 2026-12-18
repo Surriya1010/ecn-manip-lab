@@ -1,0 +1,30 @@
+{
+  "ur5e": {
+    "reachable_area_pct": 36.561053755784975,
+    "manipulability_mean": 0.07830472681727993,
+    "cond_max": 2.356376638052146,
+    "fmax_down_min_N": 280.842523210629,
+    "force_limit_fraction_pct": 7.121428682294029,
+    "tip_err_worst_mm_per_0.01deg": 0.29718653528702876,
+    "joint_speed_ratio_at_5cm_s": 0.04291186733262772,
+    "flange_at_board_check_xyz": [
+      0.35,
+      -0.4,
+      0.2
+    ]
+  },
+  "ur10e": {
+    "reachable_area_pct": 74.97330010679957,
+    "manipulability_mean": 0.11500035529314638,
+    "cond_max": 2.34918295109012,
+    "fmax_down_min_N": 300.0332351817717,
+    "force_limit_fraction_pct": 6.665928188883218,
+    "tip_err_worst_mm_per_0.01deg": 0.35807891878644277,
+    "joint_speed_ratio_at_5cm_s": 0.050359252640952756,
+    "flange_at_board_check_xyz": [
+      0.35,
+      -0.4,
+      0.2
+    ]
+  }
+}

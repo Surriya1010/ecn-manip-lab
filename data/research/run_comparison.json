@@ -1,0 +1,143 @@
+{
+  "ur5e": {
+    "total": 274.9897752198517,
+    "trials": [
+      {
+        "trial": "trial_1",
+        "total": 91.80260898188752,
+        "inserted": true,
+        "tier3_msg": "Cable insertion successful.",
+        "duration": 4.515490909090909,
+        "trajectory efficiency": 5.93993075159456,
+        "trajectory smoothness": 5.347187321202044,
+        "contacts": 0,
+        "insertion force": 0,
+        "duration_msg": "Task duration: 39.30 seconds.",
+        "peak_force_N": 21.146042641124573,
+        "peak_joint_speed_rad_s": 0.1410316675901413
+      },
+      {
+        "trial": "trial_2",
+        "total": 91.86766759766799,
+        "inserted": true,
+        "tier3_msg": "Cable insertion successful.",
+        "duration": 4.724945454545454,
+        "trajectory efficiency": 5.83111712287786,
+        "trajectory smoothness": 5.311605020244679,
+        "contacts": 0,
+        "insertion force": 0,
+        "duration_msg": "Task duration: 38.34 seconds.",
+        "peak_force_N": 21.271921939428037,
+        "peak_joint_speed_rad_s": 0.13438329100608826
+      },
+      {
+        "trial": "trial_3",
+        "total": 91.31949864029623,
+        "inserted": true,
+        "tier3_msg": "Cable insertion successful.",
+        "duration": 4.277236363636363,
+        "trajectory efficiency": 5.795075689486552,
+        "trajectory smoothness": 5.247186587173313,
+        "contacts": 0,
+        "insertion force": 0,
+        "duration_msg": "Task duration: 40.40 seconds.",
+        "peak_force_N": 21.422293634671522,
+        "peak_joint_speed_rad_s": 0.20625470578670502
+      }
+    ]
+  },
+  "ur10e": {
+    "total": 204.07154732990136,
+    "trials": [
+      {
+        "trial": "trial_1",
+        "total": 22.35220449231731,
+        "inserted": false,
+        "tier3_msg": "No insertion detected. Final plug port distance: 0.05m.",
+        "duration": 3.066327272727273,
+        "trajectory efficiency": 5.333915578022092,
+        "trajectory smoothness": 0,
+        "contacts": 0,
+        "insertion force": -12,
+        "duration_msg": "Task duration: 45.95 seconds.",
+        "peak_force_N": 51.062853973430556,
+        "peak_joint_speed_rad_s": 0.4108238220214844
+      },
+      {
+        "trial": "trial_2",
+        "total": 91.36274741524352,
+        "inserted": true,
+        "tier3_msg": "Cable insertion successful.",
+        "duration": 4.269818181818182,
+        "trajectory efficiency": 5.75409743091963,
+        "trajectory smoothness": 5.33883180250571,
+        "contacts": 0,
+        "insertion force": 0,
+        "duration_msg": "Task duration: 40.43 seconds.",
+        "peak_force_N": 20.50046190433825,
+        "peak_joint_speed_rad_s": 0.13879162073135376
+      },
+      {
+        "trial": "trial_3",
+        "total": 90.35659542234053,
+        "inserted": true,
+        "tier3_msg": "Cable insertion successful.",
+        "duration": 3.3246545454545453,
+        "trajectory efficiency": 5.766159367511661,
+        "trajectory smoothness": 5.265781509374324,
+        "contacts": 0,
+        "insertion force": 0,
+        "duration_msg": "Task duration: 44.76 seconds.",
+        "peak_force_N": 20.616049990988042,
+        "peak_joint_speed_rad_s": 0.17547115683555603
+      }
+    ]
+  },
+  "ur10e_run2": {
+    "total": 196.1852024102247,
+    "trials": [
+      {
+        "trial": "trial_1",
+        "total": 47.77444334390986,
+        "inserted": false,
+        "tier3_msg": "Partial insertion detected with distance of -0.00m.",
+        "duration": 4.963636363636364,
+        "trajectory efficiency": 3.810806980273495,
+        "trajectory smoothness": 0,
+        "contacts": 0,
+        "insertion force": -12,
+        "duration_msg": "Task duration: 37.25 seconds.",
+        "peak_force_N": 313.1005840833421,
+        "peak_joint_speed_rad_s": 1.0295493602752686
+      },
+      {
+        "trial": "trial_2",
+        "total": 91.74651863373755,
+        "inserted": true,
+        "tier3_msg": "Cable insertion successful.",
+        "duration": 4.964945454545454,
+        "trajectory efficiency": 5.76465953099731,
+        "trajectory smoothness": 5.016913648194784,
+        "contacts": 0,
+        "insertion force": 0,
+        "duration_msg": "Task duration: 37.24 seconds.",
+        "peak_force_N": 20.387634976531505,
+        "peak_joint_speed_rad_s": 0.16432519257068634
+      },
+      {
+        "trial": "trial_3",
+        "total": 56.66424043257731,
+        "inserted": false,
+        "tier3_msg": "Partial insertion detected with distance of 0.01m.",
+        "duration": 5.191418181818181,
+        "trajectory efficiency": 5.422415951923314,
+        "trajectory smoothness": 5.383587046379654,
+        "contacts": 0,
+        "insertion force": 0,
+        "duration_msg": "Task duration: 36.21 seconds.",
+        "peak_force_N": 19.83035591127885,
+        "peak_joint_speed_rad_s": 0.08345610648393631
+      }
+    ]
+  }
+}

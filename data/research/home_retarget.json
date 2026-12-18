@@ -1,0 +1,32 @@
+{
+  "ur5e_home_q": [
+    -0.1597,
+    -1.3542,
+    -1.6648,
+    -1.6933,
+    1.571,
+    1.411
+  ],
+  "ur5e_home_flange_xyz": [
+    0.3714,
+    -0.1948,
+    0.5259
+  ],
+  "ur10e_same_q_flange_xyz": [
+    0.5207,
+    -0.2602,
+    0.7324
+  ],
+  "tcp_shift_if_not_retargeted_m": 0.2630898094732479,
+  "ur10e_retargeted_q": {
+    "shoulder_pan_joint": -0.0549,
+    "shoulder_lift_joint": -1.0484,
+    "elbow_joint": -2.2146,
+    "wrist_1_joint": -1.4493,
+    "wrist_2_joint": 1.571,
+    "wrist_3_joint": 1.5158
+  },
+  "retarget_position_error_m": 2.48212728294881e-09,
+  "manipulability_ur5e_home": 0.0659848588074501,
+  "manipulability_ur10e_home": 0.10685694409823648
+}

@@ -1,0 +1,79 @@
+total: 274.98977521985171
+trial_1:
+  tier_1:
+    score: 1
+    message: Model validation succeeded.
+  tier_2:
+    score: 15.802608981887515
+    message: Scoring succeeded.
+    categories:
+      contacts:
+        score: 0
+        message: No contact detected.
+      duration:
+        score: 4.515490909090909
+        message: "Task duration: 39.30 seconds."
+      insertion force:
+        score: 0
+        message: No excessive force detected
+      trajectory efficiency:
+        score: 5.9399307515945603
+        message: "Total end-effector path length: 0.14 m, initial plug-port distance: 0.13 m"
+      trajectory smoothness:
+        score: 5.3471873212020444
+        message: "Average linear jerk magnitude of the end effector: 5.44 m/s^3"
+  tier_3:
+    score: 75
+    message: Cable insertion successful.
+trial_2:
+  tier_1:
+    score: 1
+    message: Model validation succeeded.
+  tier_2:
+    score: 15.867667597667992
+    message: Scoring succeeded.
+    categories:
+      contacts:
+        score: 0
+        message: No contact detected.
+      duration:
+        score: 4.7249454545454537
+        message: "Task duration: 38.34 seconds."
+      insertion force:
+        score: 0
+        message: No excessive force detected
+      trajectory efficiency:
+        score: 5.8311171228778598
+        message: "Total end-effector path length: 0.17 m, initial plug-port distance: 0.14 m"
+      trajectory smoothness:
+        score: 5.311605020244679
+        message: "Average linear jerk magnitude of the end effector: 5.74 m/s^3"
+  tier_3:
+    score: 75
+    message: Cable insertion successful.
+trial_3:
+  tier_1:
+    score: 1
+    message: Model validation succeeded.
+  tier_2:
+    score: 15.319498640296228
+    message: Scoring succeeded.
+    categories:
+      contacts:
+        score: 0
+        message: No contact detected.
+      duration:
+        score: 4.2772363636363631
+        message: "Task duration: 40.40 seconds."
+      insertion force:
+        score: 0
+        message: No excessive force detected
+      trajectory efficiency:
+        score: 5.7950756894865521
+        message: "Total end-effector path length: 0.36 m, initial plug-port distance: 0.32 m"
+      trajectory smoothness:
+        score: 5.2471865871733128
+        message: "Average linear jerk magnitude of the end effector: 6.27 m/s^3"
+  tier_3:
+    score: 75
+    message: Cable insertion successful.
