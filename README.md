@@ -1,6 +1,6 @@
 # Modelling of Manipulators: lab (KR16, Turret, UR-10) and UR10e cable-insertion research project
 
-Report for the Modelling of Manipulators course (M1 Control & Robotics, École Centrale de Nantes), by Surriya. 7 pages. Part I (about 2 pages) summarises the six lab exercises on three robots. Part II (about 5 pages) is the research project: moving the Intrinsic AI for Industry Challenge cable-insertion pipeline from a UR5e to a UR10e. Its code, raw data and scripts are in https://github.com/Surriya1010/aic-ur10e-cable-insertion
+Report for the Modelling of Manipulators course (M1 Control & Robotics, École Centrale de Nantes), by Surriya Balachandar. 10 pages. Part I (about 4 pages) summarises the six lab exercises on three robots. Part II (about 6 pages) is the research project: moving the Intrinsic AI for Industry Challenge cable-insertion pipeline from a UR5e to a UR10e. Its code, raw data and scripts are in https://github.com/Surriya1010/aic-ur10e-cable-insertion
 
 **Report:** [Surriya_MANIP_lab_report.pdf](Surriya_MANIP_lab_report.pdf)
 
