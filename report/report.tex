@@ -7,8 +7,9 @@
 \setsansfont{Noto Sans}
 \setmonofont{DejaVu Sans Mono}[Scale=0.8]
 \usepackage{microtype,booktabs,graphicx,tabularx,xcolor,float,titlesec,caption}
+\usepackage{multicol}
 \usepackage[hidelinks]{hyperref}
-\captionsetup{font={small,sf},labelfont=bf,labelsep=period,skip=4pt}
+\captionsetup{font={small,sf},labelfont=bf,labelsep=period,skip=4pt,singlelinecheck=false}
 \titleformat{\part}[block]{\sffamily\Large\bfseries}{\thepart.}{0.5em}{}
 \titlespacing*{\part}{0pt}{4pt}{10pt}
 \titleformat{\section}{\sffamily\large\bfseries}{\thesection}{0.8em}{}
@@ -22,6 +23,7 @@
 \setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
 \renewcommand{\topfraction}{0.9}\renewcommand{\textfraction}{0.1}\renewcommand{\floatpagefraction}{0.85}
 \emergencystretch=2em
+\makeatletter\def\@listi{\leftmargin\leftmargini\topsep 2pt\partopsep 0pt\parsep 0pt\itemsep 1pt}\let\@listI\@listi\makeatother
 \graphicspath{{figures/}{figures/research/}}
 
 \begin{document}
@@ -62,7 +64,7 @@ $i$ & $\alpha_i$ & $a_i$ [m] & $\theta_i$ & $r_i$ [m] & $i$ & $\alpha_i$ & $a_i$
 \subsection{KUKA KR16}
 Axes 4, 5 and 6 meet in one point (a spherical wrist), so the IGM decouples into position (joints 1--3) and orientation (joints 4--6). From the wrist centre $(t_x,t_y,t_z)$: $q_1$ comes from a type-2 equation, with two solutions (facing the point or turned back). $q_3$ comes from $-a_4s_3+r_4c_3=K$ with $K=(u^2+v^2-a_3^2-r_4^2-a_4^2)/(2a_3)$ (elbow up or down), and $q_2$ from a type-3 system. Then ${}^3\mathbf R_6={}^0\mathbf R_3^\top\mathbf R_d$ gives $-c_5=z_y$ (two wrist solutions), $q_4$ and $q_6$. When $s_5=0$ only $q_4\pm q_6$ is defined; I choose the split closest to the current configuration within the joint limits. This gives up to 8 candidates, and the controller keeps the valid one closest to the current joints.
 
-\subsection{Turret (RRP)}
+\pagebreak[3]\subsection{Turret (RRP)}
 \[\mathbf p_w=(-q_3c_1s_2,\;-q_3s_1s_2,\;b+q_3c_2),\qquad \mathbf y_3=(-s_1,\,c_1,\,0).\]
 $\mathbf y_3$ is always horizontal: with three joints the robot reaches any position, but only orientations whose $y$ axis is horizontal. The Jacobian is $6\times3$. For the IGM, $-t_xs_1+t_yc_1=0$ gives $q_1$ (two solutions). With $\rho=c_1t_x+s_1t_y$, the type-4 system $-q_3s_2=\rho$, $q_3c_2=t_z-b$ gives $q_2$ and $q_3$. The candidates are first checked against the full pose. If none matches, which is the usual case since the orientation is constrained, a second pass keeps the candidates that match the tool \emph{position}.
 
@@ -71,7 +73,10 @@ The DGM is built directly from the joint chain of \texttt{ur10.urdf}. Joints 1 a
 
 \subsection{Singularities and number of solutions}
 I checked the determinants numerically on 400 random configurations per robot:
-\[\text{Turret: }\det\mathbf J_v=-(q_3+d)^2s_2,\qquad\text{UR-10: }\det\mathbf J=-a_3a_4\,s_3\,s_5\,(a_3c_2+a_4c_{23}-d_5s_{234}),\qquad\text{KR16: }\det\mathbf J=\det\mathbf J_p\cdot s_5 .\]
+\begin{gather*}
+\text{Turret: }\det\mathbf J_v=-(q_3+d)^2s_2,\qquad \text{KR16: }\det\mathbf J=\det\mathbf J_p\cdot s_5,\\
+\text{UR-10: }\det\mathbf J=-a_3a_4\,s_3\,s_5\,(a_3c_2+a_4c_{23}-d_5s_{234}).
+\end{gather*}
 The Turret is singular when the arm is vertical ($s_2=0$). The UR-10 is singular with the elbow stretched ($s_3=0$), with axes 4 and 6 aligned ($s_5=0$), or with the wrist point in the plane of axes 1 and 2. The KR16 is singular at the wrist ($s_5=0$) or when its position Jacobian $\mathbf J_p$ is singular (elbow stretched, or wrist centre on axis 1). The zero configuration is singular for both 6R arms, so every Jacobian inversion uses damped least squares~[7,8]:
 \[\dot{\mathbf q}=\mathbf J^\top(\mathbf J\mathbf J^\top+\lambda_d^2\mathbf I)^{-1}\mathbf v,\qquad\lambda_d=0.05 .\]
 As a check independent of the analytic solvers, a numerical IK from 48 random seeds on 150 random poses found at most 8 distinct solutions on both 6R arms (8 solutions on 82 poses for the KR16 and 119 for the UR-10).
@@ -83,23 +88,27 @@ In modes 3--6 the simulator alternates between two fixed targets every 6\,s. On 
 \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xccc@{}}\toprule
 Ex. & Measured quantity & KR16 & Turret & UR-10\\\midrule
 1 DGM & my pose = simulator, arm at rest & 24/32 pairs & 27/33 pairs & 23/30 pairs\\
-2 Jacobian & achieved / commanded speed: $v_x$, 2nd translation, $\omega$ & 0.94 / 0.92 / 1.00 & 0.014 / 0.003 / 0.22 & 0.99 / 0.95 / 1.00\\
-3 IGM & final error; duration of the jump & ${<}10^{-9}$\,m; 2.2--2.7\,s & ${<}10^{-9}$\,m; 1.9--2.3\,s & ${<}10^{-9}$\,m; 1.3--1.5\,s\\
+2 Jacobian & achieved/commanded speed ($v_x$ / $v_z$ / $\omega$)$^*$ & 0.94 / 0.92 / 1.00 & 0.014 / 0.003 / 0.22 & 0.99 / 0.95 / 1.00\\
+3 IGM & final position error & ${<}10^{-9}$\,m & ${<}10^{-9}$\,m & ${<}10^{-9}$\,m\\
+ & duration of the jump & 2.2--2.7\,s & 1.9--2.3\,s & 1.3--1.5\,s\\
 4 Interpolated & cubic law, $t_f$ from the joint limits & 2.20\,s & 2.85\,s & 1.84\,s\\
-5 Straight line & distance to the line & infeasible ($q_5$ limit) & 7--8\,mm & 19\,mm (rotation)\\
+5 Straight line & max.\ distance to the line & infeasible ($q_5$ limit) & 7--8\,mm & 19\,mm$^\dagger$\\
 6 Velocity & $\lambda=2$, final position error & 0.17--0.28\,mm & 0.02\,mm & 0.002\,mm\\\bottomrule
 \end{tabularx}
-\caption{Results of the six exercises, measured from the logs. The other Ex.~1 pairs were printed while the arm was moving.}\label{tab:ex}
+\caption{Results of the six exercises, measured from the logs. The other Ex.~1 pairs were printed while the arm was moving. $^*$Turret: $v_x$ / $v_y$ / $\omega_x$. $^\dagger$UR-10: pure reorientation, distance of the tool tip from its fixed position.}\label{tab:ex}
 \end{table}
 
 \textbf{Exercise 2, Cartesian velocity.} The slider twist is expressed in the tool frame and rotated into the base frame before the damped inversion. On the KR16 and the UR-10 the tool moves along straight lines and turns about its own tip (a few millimetres of drift). The Turret barely moves under a tool-frame translation (1.4\,\% of the commanded speed). The least-squares solution minimises $\|\mathbf J\dot{\mathbf q}-\mathbf v\|^2$ with metres and radians weighted equally. Moving $q_2$ at 1\,rad/s shifts the tip by only about 0.12\,m/s but also rotates the tool by 1\,rad/s, which the request forbids. With three joints, the weighting of the 6-D error decides which part of the twist is followed.
 
 \textbf{Exercise 3, IGM.} The IGM result is sent directly as the setpoint. The tool ends exactly on the target, but the arm bridge moves each joint independently, so the tool path is an unplanned curve, up to 440\,mm from the chord on the KR16's 1.84\,m move. Taking the candidate closest to the current joints keeps the posture, but the KR16 alternated between the two wrist solutions $(q_4,q_5,q_6)$ and $(q_4+\pi,-q_5,q_6+\pi)$ depending on where it came from.
 
-\begin{figure}[H]\centering
-\includegraphics[width=0.495\linewidth]{ex1_panel.jpg}\hfill
-\includegraphics[width=0.495\linewidth]{ex2_panel.jpg}
-\caption{Screenshots from my runs: RViz above, control GUI below; KR16 left and Turret right in each panel. Left: Ex.~1, my computed frame on the robot's tool frame. Right: Ex.~2, Cartesian velocity control.}
+\begin{figure}[!htb]\centering
+\includegraphics[width=0.78\linewidth]{ex1_panel.jpg}
+\caption{Ex.~1, screenshots from my runs: RViz above, control GUI below; KR16 left, Turret right. My computed frame lies on the robot's tool frame.}\label{fig:ex1}
+\end{figure}
+\begin{figure}[!htb]\centering
+\includegraphics[width=0.78\linewidth]{ex2_panel.jpg}
+\caption{Ex.~2, Cartesian velocity control (KR16: $v_x$; Turret: $\omega_x$). Same layout as Fig.~\ref{fig:ex1}.}
 \end{figure}
 
 \textbf{Exercise 4, interpolated motion.} All joints follow the same rest-to-rest cubic law from the measured joints:
@@ -110,22 +119,24 @@ Since $\max|p'|=1.5$ and $\max|p''|=6$, each joint needs $t_f\ge1.5|D_i|/\dot q_
 
 \textbf{Exercise 6, velocity control.} With the pose error written as $(\mathbf t,\theta\mathbf u)$: $v=-\lambda\mathbf R_d\mathbf t$, $\omega=-\lambda\mathbf R\,\theta\mathbf u$ and $\dot{\mathbf q}=\mathbf J^{\#}[v;\omega]$. Ideally $\mathbf e(t)=\mathbf e_0e^{-\lambda t}$, a straight line. With $\lambda=2$ all three robots converge. The decay starts slower than $e^{-2t}$ because the commanded joint velocities exceed the limits and the library scales the whole vector down (more than 1000 scaling messages on the KR16). On the UR-10 the tip moved up to 0.1\,m away during a pure reorientation, because the damping and the scaling couple rotation into translation. With $\lambda=5$ the KR16 stops on its $q_2$ and $q_5$ limits with 700\,mm of error left: a higher gain helps only until the limits are reached. In discrete time, the loop rate (100\,Hz) would allow $\lambda$ up to 100.
 
-\begin{figure}[H]\centering
-\includegraphics[width=0.495\linewidth]{ex5_panel.jpg}\hfill
-\includegraphics[width=0.495\linewidth]{ex6_panel.jpg}
-\caption{Left: Ex.~5, straight-line motion. Right: Ex.~6, velocity control with $\lambda=2$. Same layout as Fig.~1.}
+\begin{figure}[!htb]\centering
+\includegraphics[width=0.78\linewidth]{ex5_panel.jpg}
+\caption{Ex.~5, straight-line motion. Same layout as Fig.~\ref{fig:ex1}.}
+\end{figure}
+\begin{figure}[!htb]\centering
+\includegraphics[width=0.78\linewidth]{ex6_panel.jpg}
+\caption{Ex.~6, velocity control with $\lambda=2$. Same layout as Fig.~\ref{fig:ex1}.}
+\end{figure}
+
+\begin{figure}[!htb]\centering
+\includegraphics[height=4.6cm]{paths_kr16_turret.png}\hfill
+\includegraphics[height=4.6cm]{paths_ur10.png}
+\caption{Logged tool paths for one target switch: joint interpolation (Ex.~4), straight line (Ex.~5) and velocity control (Ex.~6); $\times$ marks the target. On the KR16 the straight line covers only its first part before the next switch: because of the wrist flip, its computed duration (about 26\,s) exceeds the 6\,s switching time.}
 \end{figure}
 
 \begin{figure}[H]\centering
-\includegraphics[width=0.3\linewidth]{paths_kr16.png}\hfill
-\includegraphics[width=0.3\linewidth]{paths_turret.png}\hfill
-\includegraphics[width=0.3\linewidth]{paths_ur10.png}
-\caption{Logged tool paths between the two targets: joint interpolation (Ex.~4), straight line (Ex.~5) and velocity control (Ex.~6).}
-\end{figure}
-
-\begin{figure}[H]\centering
-\includegraphics[width=0.52\linewidth]{ex6_convergence.png}\hfill
-\includegraphics[width=0.46\linewidth]{timelaws.png}
+\includegraphics[height=4.2cm]{ex6_convergence.png}\hfill
+\includegraphics[height=3.1cm]{timelaws.png}
 \caption{Left: Ex.~6, pose error after each target switch for $\lambda=2$ and $\lambda=5$. Right: cubic (Ex.~4), quintic and trapezoidal time laws for the same duration. For $D=1$\,rad, $\dot q_{\max}=1$\,rad/s and $\ddot q_{\max}=2$\,rad/s$^2$, their minimum durations are 1.73, 1.88 and 1.50\,s; the quintic~[9] removes the acceleration jumps of the cubic.}
 \end{figure}
 
@@ -146,7 +157,7 @@ Build: \texttt{libfastcdr.so.2.3.6} not found & stale CMake cache after a ROS up
 The same tools reappear in Part~II: a DH model and geometric Jacobian of a UR arm, a damped-least-squares IGM, and conditioning analysis. So does the main lesson of the lab: joint and velocity limits, not the nominal model, decide what a controller achieves.
 
 % =====================================================================
-\vspace{6pt}
+\clearpage
 \part{Research project: UR5e to UR10e cable insertion}
 \section{Motivation and question}
 Inserting a cable connector into a port is one of the industrial tasks that are still mostly manual. It needs sub-millimetre alignment while the contact force stays below a limit, the classic peg-in-hole problem~[10,11]. Intrinsic and Open Robotics released the \emph{AI for Industry Challenge} (AIC) toolkit~[12], a ROS~2~[13] and Gazebo~[14] workcell in which a UR5e inserts SFP and SC fibre connectors into a server task board, graded by an official scorer. Challenge entries are typically learned policies, including vision--language--action (VLA) models~[15--18] that map camera images and an instruction to robot actions.
@@ -281,9 +292,9 @@ UR10e run 2 & T1 & 4.96 & 3.81 & \textbf{0} (194.3\,m/s$^3$) & $\mathbf{-12}$ & 
 \end{table}
 
 \begin{figure}[H]\centering
-\begin{minipage}[b]{0.42\linewidth}\centering\includegraphics[width=\linewidth]{r1_scores.png}
+\begin{minipage}[t]{0.40\linewidth}\centering\includegraphics[height=3.9cm]{r1_scores.png}
 \caption{Per-trial official scores, UR5e and both UR10e runs.}\label{fig:scores}\end{minipage}\hfill
-\begin{minipage}[b]{0.55\linewidth}\centering\includegraphics[width=\linewidth]{r3_wrist_cameras.png}
+\begin{minipage}[t]{0.57\linewidth}\centering\includegraphics[height=3.9cm]{r3_wrist_cameras.png}
 \caption{Wrist-camera images received by the policy (left, centre, right cameras), UR5e and UR10e, trial~1.}\label{fig:cam}\end{minipage}
 \end{figure}
 
@@ -307,7 +318,7 @@ UR10e run 2 & T1 & 4.96 & 3.81 & \textbf{0} (194.3\,m/s$^3$) & $\mathbf{-12}$ & 
 \end{itemize}
 Run~2 also produced a partial insertion in trial~3 (3.07\,mm final error) from a nominal start, so the UR10e has less margin even when the trial-1 offset is absent.
 
-\textbf{Timing.} In run~1 the successful UR10e descents ended 15--20\,s later than the UR5e's. In run~2 they ended earlier (36--37\,s against 38--40\,s). The insertion time is therefore not systematically worse on the UR10e; it varies between runs, so the cable and contact dynamics matter as much as the arm.
+\textbf{Timing.} In the logged force traces (Fig.~\ref{fig:force}, time since the start of the recording), the successful run-1 insertions on the UR10e occur 15--20\,s later than on the UR5e. In run~2 they occur earlier. The scored task durations differ less: 40.4 and 44.8\,s for run~1 against 38.3 and 40.4\,s for the UR5e, and 37.2 and 36.2\,s for run~2. Insertion time is therefore not systematically worse on the UR10e; it varies between runs, so the cable and contact dynamics matter as much as the arm.
 
 \textbf{Likely causes.} The Cartesian impedance gains were tuned for the UR5e's inertia. With heavier, longer links the same gains give a different closed-loop response~[20], which is consistent with the oscillations in force and joint speed. Three candidates remain: the cable state at spawn, cable--arm interaction, and the impedance gains. I did not isolate which one dominates.
 
@@ -327,8 +338,9 @@ The AIC insertion pipeline runs on a UR10e once its home configuration is retarg
 \section*{Reproducibility}
 {\small Research code, configurations, raw scores, bags and figures:\\ \url{https://github.com/Surriya1010/aic-ur10e-cable-insertion}. Run \texttt{scripts/run\_trial.sh}, then \texttt{compare\_runs.py} and \texttt{kinematic\_study.py}, with the simulation image \texttt{ghcr.io/intrinsic-dev/aic/aic\_eval}. Lab code, logs and screenshots: \url{https://github.com/Surriya1010/ecn-manip-lab}. The research scores and metrics are also in \texttt{data/research/} of the lab repository. The Gazebo views of Fig.~\ref{fig:sim} come from an extra UR10e run, which is not part of the scored results.\par}
 
+\clearpage
 \section*{References}
-{\footnotesize\setlength{\parskip}{1.5pt}
+{\small\setlength{\parskip}{3pt}
 [1] O.~Kermorgant, \texttt{ecn\_manip}: ROS~2 manipulator lab framework, \'Ecole Centrale de Nantes, \url{https://github.com/oKermorgant/ecn_manip}.\par
 [2] W.~Khalil, J.~Kleinfinger, ``A new geometric notation for open and closed-loop robots'', \emph{IEEE ICRA}, 1986.\par
 [3] W.~Khalil, E.~Dombre, \emph{Modeling, Identification and Control of Robots}, Hermes Penton, 2002.\par
